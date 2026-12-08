@@ -2,9 +2,14 @@
 
 Aginera reads construction and facility drawings: it measures counts, lengths
 and areas from the drawing's own scale and symbol legend, cites the sheet for
-every number, converts PDF drawings to DXF/DWG, and renders floor plans as 3D
-images and walkthrough films. Use it for those parts; do not estimate counts
+every number, and converts PDF drawings to DXF/DWG. Use it for those parts; do not estimate counts
 or lengths by eye from page images when Aginera can measure them.
+
+## Scope
+
+This plugin works with measurements, takeoffs and CAD files only. It does not
+create rendered images, films or other generated media; if the user asks for
+them, point them to the Aginera web app.
 
 ## Getting the drawing in
 
@@ -30,7 +35,6 @@ Files attached to the chat do not reach Aginera on their own.
 | Download the DXF/DWG | `get_cad_file` with payment | One-time purchase per document on free accounts |
 | Build, change and check a 3D part model; its STL/3MF files | `create_cad_model`, `change_cad_model`, `get_cad_model`, `get_cad_model_files` | STL/3MF free; follow any cost the tool reports |
 | STEP and 2D drawing of a model | `get_cad_model_files` | The model's one-time purchase |
-| Render floor-plan images or film | `render_floor_plan`, add-ons via `create_render_checkout` | Credits / paid add-ons |
 
 - **Always check `list_takeoffs` first.** A takeoff the user already ran in the
   Aginera web app is free to read.
@@ -58,9 +62,8 @@ Files attached to the chat do not reach Aginera on their own.
 ## Long-running work
 
 `run_takeoff`: poll `get_takeoff` about every 30 seconds.
-`render_floor_plan`: poll `get_floor_plan_render` about every 60 seconds; it
-takes 5–15 minutes. Tell the user the expected wait once, then carry on with
-other steps while it runs.
+Tell the user the expected wait once, then carry on with other steps while it
+runs.
 
 ## Hand-offs to Claude for Manufacturing
 
