@@ -12,7 +12,7 @@
       "name": "aginera-for-manufacturing",
       "source": "./",
       "description": "Construction-drawing takeoffs, PDF-to-CAD, text-to-CAD part models, plant floor plans and project takeoffs for manufacturers, paired with Claude for Manufacturing.",
-      "version": "0.1.4"
+      "version": "0.1.5"
     }
   ]
 }
